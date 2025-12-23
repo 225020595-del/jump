@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #E0F7FA;
+}
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.sky {
+    width: 100%;
+    height: 60%;
+    position: relative;
+}
+
+.cloud {
+    width: 60px;
+    height: 30px;
+    background: #fff;
+    border-radius: 50px;
+    position: absolute;
+    opacity: 0.8;
+}
+
+.cloud:nth-child(1) {
+    top: 20%;
+    left: 10%;
+    animation: float 20s linear infinite;
+}
+
+.cloud:nth-child(2) {
+    top: 10%;
+    right: 10%;
+    transform: scale(1.5);
+    animation: float 30s linear infinite reverse;
+}
+
+@keyframes float {
+    from { transform: translateX(-100px); }
+    to { transform: translateX(100vw); }
+}
+
+.score-board {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #555;
+    z-index: 10;
+}
+
+.game-area {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    bottom: 0;
+}
+
+.ground {
+    width: 100%;
+    height: 30vh; /* 地面高度 */
+    background-color: #81C784;
+    position: absolute;
+    bottom: 0;
+    border-top: 5px solid #66BB6A;
+    z-index: 1;
+}
+
+.player {
+    width: 50px;
+    height: 50px;
+    background-color: #FFCC80;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 30vh; /* 站在地面上 */
+    left: 50px;
+    z-index: 10;
+    border: 3px solid #FFB74D;
+}
+
+.player .face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.player .eye {
+    width: 8px;
+    height: 8px;
+    background-color: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: 15px;
+    animation: blink 3s infinite;
+}
+
+.player .eye.left { left: 12px; }
+.player .eye.right { right: 12px; }
+
+.player .mouth {
+    width: 10px;
+    height: 5px;
+    border-bottom: 2px solid #333;
+    border-radius: 0 0 10px 10px;
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.animate-jump {
+    animation: jump 0.5s linear;
+}
+
+@keyframes jump {
+    0% { bottom: 30vh; }
+    30% { bottom: 50vh; }
+    70% { bottom: 50vh; }
+    100% { bottom: 30vh; }
+}
+
+@keyframes blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}
+
+.obstacle {
+    width: 30px;
+    height: 40px;
+    background-color: #A1887F;
+    border-radius: 10px 10px 0 0;
+    position: absolute;
+    bottom: 30vh;
+    left: 100vw; /* 初始在屏幕外 */
+    border: 2px solid #8D6E63;
+    z-index: 5;
+}
+
+.animate-obstacle {
+    animation: moveObstacle 2s infinite linear;
+}
+
+@keyframes moveObstacle {
+    0% { left: 100vw; }
+    100% { left: -40px; }
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.screen.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.screen h1 {
+    color: #FF7043;
+    margin-bottom: 20px;
+    font-size: 36px;
+}
+
+.screen p {
+    color: #757575;
+    margin-bottom: 40px;
+    font-size: 18px;
+}
+
+.btn {
+    padding: 15px 40px;
+    background-color: #FFAB91;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}

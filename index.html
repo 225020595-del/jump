@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>可爱小人跳跳</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="sky">
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+        </div>
+        <div class="score-board">得分: <span id="score">0</span></div>
+        
+        <div class="game-area">
+            <div id="player" class="player">
+                <div class="face">
+                    <div class="eye left"></div>
+                    <div class="eye right"></div>
+                    <div class="mouth"></div>
+                </div>
+            </div>
+            <div id="obstacle" class="obstacle"></div>
+            <div class="ground"></div>
+        </div>
+
+        <div id="start-screen" class="screen active">
+            <h1>快乐跳跳</h1>
+            <p>点击屏幕跳跃</p>
+            <button id="start-btn" class="btn">开始游戏</button>
+        </div>
+
+        <div id="game-over-screen" class="screen">
+            <h1>哎呀！撞到了</h1>
+            <p>最终得分: <span id="final-score">0</span></p>
+            <button id="restart-btn" class="btn">再玩一次</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
